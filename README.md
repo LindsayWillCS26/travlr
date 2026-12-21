@@ -34,6 +34,10 @@ Testing
 In a RESTful full-stack application, HTTP methods (GET, POST, PUT, DELETE) define the action being performed on specific API endpoints (such as /api/trips or /api/trips/:tripCode). Testing these endpoints requires verifying that public read operations (POST, PUT, DELETE) properly validates payloads and persist updates.
 
 Adding authentication and authorization layers (such as Passport.js and JSON Web Tokens) introduces significant testing complexity:
->>
+>> Protected administrative endpoints can no longer be tested in isolation with simple unauthenticated requests; test must simulate logging in, capturing a valid signed JWT and attaching it as a Bearer token in the Authorization header.
+>> Testing also has to verify negative security cases; confirming that missing, malformed or expired tokens are properly rejected with 401 Unauthorized responses rather than exposing administrative mutations.
+
+Reflection
+Completing CS 465 gave me end-to-end ownership of a modern full-stack application, bridging the gap between backend data modeling, API security and responsive frontend engineering. Through this project, I strengthened practical skills in RESTful API design with Node.js and Express, NoSQL schema modeling with MongoDB/Mongoose, component base SPA architecture in Angular, token based authentication (JWT/Passport) and API endpoint testing. Being able to trace data and security rules all the way from a database document to a protected user interface makes me a much stronger, well rounded candidate for software development and technical support/IT engineering roles.
 
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
